@@ -1,0 +1,351 @@
+/* Global styles – keep it elegant and minimal */
+:root {
+  --bg: #f9f9fb;
+  --text: #1d1d1f;
+  --accent: #0082ff;
+  --accent-gradient: linear-gradient(90deg, #0082ff 0%, #4ade80 100%);
+  --outline: #e2e2e8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem;
+  gap: 1.5rem;
+  transition: background 0.7s ease-in-out;
+}
+
+.container.start-phase {
+  justify-content: center;
+  background: linear-gradient(120deg, #f8fafc 60%, #e3f0ff 100%);
+}
+
+.container.searching-phase {
+  justify-content: flex-start;
+  padding-top: 5rem;
+  background: #fafafa;
+}
+
+.input-container {
+  width: 100%;
+  max-width: 500px; /* Increased width to prevent button wrapping */
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.results-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.video-player-wrapper {
+  width: 100%;
+  max-width: 480px; /* More slender, vertical-friendly aspect */
+  margin: 0 auto;
+  padding: 0.8rem;
+  padding-top: 1.5rem;
+  border-radius: 16px;
+  overflow: hidden; /* Clips the inner video to the container's border-radius */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 1rem;
+  background: #fff;
+}
+
+button {
+  padding: 0.6rem 1.4rem;
+  margin: 0.5rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.1s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+  background: #0062d0;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button.secondary {
+  background: #6c757d;
+}
+
+button.secondary:hover {
+  background: #5a6268;
+}
+
+.saved-list {
+  /* margin-top will be handled by container gap */
+}
+
+.saved-list h2 {
+  margin-bottom: 0.75rem;
+}
+
+.saved-list ul {
+  list-style: none;
+}
+
+.saved-list li a {
+  color: #0366d6;
+  text-decoration: none;
+}
+
+.saved-list li a:hover {
+  text-decoration: underline;
+}
+
+.keyword-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem; /* Reduced gap for a tighter layout */
+}
+
+.keyword-label {
+  width: 100%;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center; /* Use center alignment, not stretch */
+  text-wrap: nowrap;
+}
+
+.keyword-input {
+  flex-grow: 1; /* Allow input to take up remaining space */
+  padding: 0.85rem 1.2rem;
+  border: 1.5px solid #b6c6e3;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  background: #fafdff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: border 0.2s, box-shadow 0.2s;
+}
+.keyword-input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0,130,255,0.3);
+}
+
+.keyword-btn {
+  flex-shrink: 0;
+  flex-basis: 30%; /* Set button width to 30% of the row */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1rem;
+  font-size: 1.1rem;
+  border-radius: 6px;
+  background: var(--accent-gradient);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.keyword-btn:hover {
+  background: linear-gradient(90deg, #0062d0 60%, #00a8de 100%);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* New styles for the PureSearch button */
+.pure-search-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: fit-content; /* Let the button size to its content */
+  margin: 0.5rem auto 0; /* Center the button and add top margin */
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px; /* Slightly more rounded corners */
+  border: 1.5px solid #d0d7e5;
+  background: #f0f2f5;
+  color: #555;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pure-search-button:hover {
+  border-color: #b6c6e3;
+  background: #e9ecef;
+}
+
+.pure-search-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #a0aec0; /* "Off" state color */
+  transition: all 0.2s ease;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.pure-search-button.active {
+  background: #e6f7ff;
+  border-color: var(--accent);
+  color: #005a9e;
+  font-weight: 600;
+}
+
+.pure-search-button.active .pure-search-light {
+  background-color: #4ade80; /* "On" state color */
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.7); /* Glow effect */
+}
+
+.pure-search-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pure-search-checkbox {
+  margin: 0;
+  width: 16px;  /* Custom size */
+  height: 16px; /* Custom size */
+}
+
+.pure-search-label {
+  font-size: 0.9rem;
+  color: #555; /* Increased contrast for readability */
+  user-select: none; /* Prevents text selection on click */
+}
+
+/* VideoPlayer container fade-in */
+.VideoPlayer-animated {
+  animation: fadeInUp 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .input-container {
+    max-width: 98vw;
+    padding: 1.2rem 0.5rem;
+  }
+  .keyword-input {
+    font-size: 1rem;
+    padding: 0.8rem 0.7rem;
+  }
+  .keyword-btn {
+    font-size: 1rem;
+    padding: 0.7rem 1.1rem;
+  }
+}
+
+.tab-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.tab-nav button.active {
+  background: var(--accent);
+}
+
+/* Styles for History View integration */
+.scegliere-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 420px; /* Match the input container for a neat stack */
+  gap: 1.5rem;
+}
+
+.scegliere-header .input-container {
+  width: 100%; /* Ensure it spans the full width of the new header */
+}
+
+.history-button {
+  padding: 0.85rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #e9ecef;
+  color: #495057;
+  border: 1px solid #ced4da;
+  box-shadow: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.history-button:hover {
+  background-color: #dee2e6;
+  color: #212529;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem; /* Replaces margin on h1 */
+}
+
+.history-header h1 {
+  margin-bottom: 0;
+}
+
+.back-button {
+  font-size: 1rem;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  box-shadow: none;
+}
+
+.back-button:hover {
+  background: rgba(0, 130, 255, 0.1);
+  color: #0062d0;
+} 

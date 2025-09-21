@@ -1,0 +1,230 @@
+.history-container {
+  padding: 2rem;
+  background-color: #f4f7f9; /* Light, clean background */
+  color: #333;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.history-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: #2c3e50; /* A deep, professional blue */
+  border-bottom: 2px solid #bca0dc; /* Elegant purple underline */
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.history-container p {
+  font-size: 1.1rem;
+  color: #5a6a7b;
+  margin-bottom: 2rem;
+}
+
+.error-message {
+    color: #c62828;
+    background-color: #ffebee;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ef9a9a;
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.history-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block; /* Make the anchor fill the grid cell */
+}
+
+.history-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e0e7ee;
+  display: flex;
+  flex-direction: column;
+  position: relative; /* Needed for absolute positioning of the delete button */
+  height: 100%; /* Ensure cards in the same row have the same height */
+}
+
+.history-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.history-card:hover .delete-button {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.history-thumbnail {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.history-card-content {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.history-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem 0;
+  flex-grow: 1;
+  color: #34495e;
+}
+
+.history-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.history-timestamp {
+  font-size: 0.8rem;
+  color: #7f8c8d;
+}
+
+.status-badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid;
+}
+
+/* Color coding for statuses - Light Mode */
+.status-saved, .status-downloaded, .status-downloading, .status-edited, .status-editing {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border-color: #a5d6a7;
+}
+
+.status-skipped {
+  background-color: #ffebee;
+  color: #c62828;
+  border-color: #ef9a9a;
+}
+
+.status-failed {
+  background-color: #fff3e0;
+  color: #e65100;
+  border-color: #ffcc80;
+}
+
+.delete-button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0; /* Hidden by default */
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 5;
+}
+
+.delete-button:hover {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+/* --- Player Overlay Styles --- */
+
+.player-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.player-container {
+  position: relative;
+  width: 90%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(50px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.player-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 12px;
+}
+
+.player-close-button {
+  position: absolute;
+  top: -40px;
+  right: -5px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 200;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.player-close-button:hover {
+  color: #ff4d4d;
+  transform: scale(1.1);
+} 
